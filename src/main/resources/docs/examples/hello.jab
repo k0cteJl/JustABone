@@ -1,0 +1,4 @@
+event::player_join {
+	l"Hello Message" = "Hello world! Good boy <3"
+	action::player_send_message(messages=[l"Hello Message"])
+}
