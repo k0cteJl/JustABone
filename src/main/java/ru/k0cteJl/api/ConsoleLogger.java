@@ -1,7 +1,5 @@
 package ru.k0cteJl.api;
 
-import ru.k0cteJl.api.formatter.FormatterPlugin;
-
 public class ConsoleLogger {
     public static final String ANSI_RED_BACKGROUND = "\u001B[41m";
     public static final String ANSI_YELLOW_BACKGROUND = "\u001B[43m";
@@ -11,10 +9,6 @@ public class ConsoleLogger {
 
     public ConsoleLogger(String name) {
         this.name = name;
-    }
-
-    public ConsoleLogger(FormatterPlugin plugin) {
-        this.name = plugin.getId();
     }
 
     public void logInfo(String message, Object... args) {

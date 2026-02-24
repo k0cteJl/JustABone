@@ -121,7 +121,7 @@ public class Compiler {
         EventNode event = new EventNode(id.getValue());
 
         List<OperationNode> operationNodes = collectOperations(start, end);
-        operationNodes.forEach(event::add);
+        operationNodes.forEach(event::addOperation);
 
         return event;
     }

@@ -6,15 +6,13 @@ import com.google.gson.JsonObject;
 public record VariableNode(String name, String scope) implements ValueNode {
 
     public VariableNode(String name, char scope) {
-        this(name);
-
-        switch (scope) {
-            case 'r' -> this.scope = "line";
-            case 'l' -> this.scope = "local";
-            case 'g' -> this.scope = "game";
-            case 's' -> this.scope = "saved";
-            default -> this.scope = "unknown";
-        }
+        this(name, switch (scope) {
+            case 'r' -> "line";
+            case 'l' -> "local";
+            case 'g' -> "game";
+            case 's' -> "saved";
+            default -> "unknown";
+        });
     }
 
     @Override
@@ -30,4 +28,12 @@ public record VariableNode(String name, String scope) implements ValueNode {
         json.addProperty("scope", scope);
         return json;
     }
+
+    @Override
+    public String toString() {
+        return "VariableNode[" +
+                "name=" + name + ", " +
+                "scope=" + scope + ']';
+    }
+
 }

@@ -30,7 +30,7 @@ public class EventNode implements Node {
      * Добавление новой операции.
      * @param operationNode Операция
      */
-    public void add(OperationNode operationNode) {
+    public void addOperation(OperationNode operationNode) {
         operations.add(operationNode);
     }
 
